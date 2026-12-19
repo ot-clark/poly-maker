@@ -1,27 +1,39 @@
-# Tiny, defensive profile for the live test — small size, quick to pull.
-[profiles.live-tiny]
-micro_levels        = 3
-flow_ewma_halflife_s = 90
-gamma               = 0.8
-delta_min_ticks     = 2
-c_vol               = 1.5
-c_tox               = 3.0
+# Same generic profile as config/; live sizing comes from risk caps in livecfg/config.toml.
+[profiles.political-longdated]
+micro_levels         = 3
+flow_ewma_halflife_s = 120
+ofi_halflife_s       = 30
+gamma                = 0.6
+delta_min_ticks      = 1
+c_vol                = 1.5
+c_tox                = 3.0
+c_ofi_alpha          = 0.5
+c_ofi_widen          = 1.0
 vol_short_halflife_s = 10
-vol_long_halflife_s  = 600
-base_size_usdc      = 5.0
-q_max_usdc          = 12.0
-q_soft_frac         = 0.5
-layers              = 1
-layer_step_ticks    = 2
-reprice_ticks       = 2
-resize_frac         = 0.2
-min_edge_ticks      = 1
-event_cooloff_s     = 90
-event_jump_ticks    = 6
-event_sweep_levels  = 2
-trend_flow_z        = 1.2
-end_date_taper_days = 7
-reduce_only_hours   = 48
-halt_before_hours   = 6
-exit_urgency_s      = 600
-merge_min_size      = 20.0
+vol_long_halflife_s  = 900
+# Size comes from capital allocator (reward-min floor); base is a hint only.
+base_size_usdc       = 25.0
+q_max_usdc           = 80.0
+q_soft_frac          = 0.6
+layers               = 1
+reward_size_mult     = 1.0
+layer_step_ticks     = 2
+reprice_ticks        = 3
+resize_frac          = 0.5
+min_edge_ticks       = 0   # join touch when FV allows; still never bid through FV
+min_pair_edge_ticks  = 2
+event_cooloff_s      = 30
+event_jump_ticks     = 5
+event_sweep_mult     = 3.0
+event_sweep_frac     = 0.8
+trend_flow_z         = 2.0
+trend_ofi            = 0.6
+trend_vol_ratio      = 4.0
+fill_burst_window_s  = 12
+fill_burst_count     = 2
+fill_burst_notional_frac = 0.4
+end_date_taper_days  = 7
+reduce_only_hours    = 24
+halt_before_hours    = 2
+exit_urgency_s       = 900
+merge_min_size       = 20.0
