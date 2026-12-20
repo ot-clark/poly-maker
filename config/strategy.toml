@@ -30,7 +30,7 @@ layers               = 1
 reward_size_mult     = 1.0    # exactly the market's rewardsMinSize per order at mult=1
 layer_step_ticks     = 2
 # --- placement / churn (sticky: hold reward zone through microprice noise) ---
-reprice_ticks        = 3
+reprice_ticks        = 0   # replace a resting order when its price differs from the target by a tick
 resize_frac          = 0.5
 min_edge_ticks       = 0   # join touch when FV allows; still never bid through FV
 min_pair_edge_ticks  = 2   # require >= 2¢ locked edge on YES+NO before merge
